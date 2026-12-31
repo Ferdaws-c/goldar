@@ -54,6 +54,8 @@ flowchart TD
 
 See [Architecture](docs/ARCHITECTURE.md) for the detailed component design and [Technical Design](docs/TECHNICAL_DESIGN.md) for proposed interfaces, data structures, and controls.
 
+Start with the [build documentation](docs/build/README.md) for the module cards, source references, and milestone roadmap.
+
 ## Repository structure
 
 ```text

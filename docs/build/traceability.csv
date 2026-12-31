@@ -1,0 +1,21 @@
+requirement_id,scope,module_ids,test_id,milestone,status
+FR-01,CORE,G02,T-01,Source desk,PLANNED
+FR-02,CORE,G03,T-02,Source desk,PLANNED
+FR-03,CORE,G03 G05,T-03,Event explorer,PLANNED
+FR-04,CORE,G05,T-04,Event explorer,PLANNED
+FR-05,CORE,G03 G05,T-05,Event explorer,PLANNED
+FR-06,CORE,G08,T-06,Cited research assistant,PLANNED
+FR-07,CORE,G09,T-07,Cited research assistant,PLANNED
+FR-08,CORE,G09 G10,T-08,Cited research assistant,PLANNED
+FR-09,CORE,G06 G11,T-09,Event watch and Telegram,PLANNED
+FR-10,CORE,G12,T-10,Event watch and Telegram,PLANNED
+FR-11,CORE,G04 G07 G10 G12,T-11,Event watch and Telegram,PLANNED
+FR-12,OPTIONAL,G14,T-12,Evaluated Windows MVP,PROPOSED
+QR-01,CORE,G03 G11 G14,T-13,Evaluated Windows MVP,PROPOSED
+QR-02,CORE,G02 G09 G12 G14,T-14,Evaluated Windows MVP,PROPOSED
+QR-03,CORE,G13 G14,T-15,Evaluated Windows MVP,PROPOSED
+QR-04,CORE,G13 G15,T-16,Evaluated Windows MVP,PROPOSED
+QR-05,CORE,G04 G14 G15,T-17,Evaluated Windows MVP,PROPOSED
+XR-01,EXTENSION,X01 X02,T-X01,Quantitative research workbench,CONDITIONAL
+XR-02,EXTENSION,X03,T-X02,Paper portfolio and qualified alerts,CONDITIONAL
+XR-03,EXTENSION,X04,T-X03,Paper portfolio and qualified alerts,CONDITIONAL

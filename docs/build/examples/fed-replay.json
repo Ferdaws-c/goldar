@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "scenario_id": "goldar-fed-surprise-001",
+  "mode": "synthetic_fixture",
+  "timezone": "UTC",
+  "description": "Fictional timestamps, rates, sources and outcomes for scheduled-release replay. This file describes expected decisions rather than observed tests.",
+  "schedule": {
+    "schedule_id": "fixture-fed-a",
+    "event_type": "MONETARY_POLICY",
+    "scheduled_at": "2026-01-08T18:00:00Z"
+  },
+  "expectation": {
+    "recorded_at": "2026-01-08T17:00:00Z",
+    "low_pct": "4.50",
+    "high_pct": "4.75",
+    "source": "fixture-consensus"
+  },
+  "release": {
+    "source_id": "fixture-official-authority",
+    "item_id": "fixture-release-r1",
+    "published_at": "2026-01-08T18:00:00Z",
+    "received_at": "2026-01-08T18:00:04Z",
+    "available_at": "2026-01-08T18:00:04Z",
+    "low_pct": "4.25",
+    "high_pct": "4.50"
+  },
+  "followup": [
+    {
+      "case_id": "duplicate",
+      "at": "2026-01-08T18:10:00Z",
+      "type": "repeat_existing_event",
+      "new_alert_count": 0
+    },
+    {
+      "case_id": "later_revision",
+      "at": "2026-01-08T18:25:00Z",
+      "type": "correction",
+      "visible_in_earlier_snapshot": false
+    }
+  ],
+  "expected_core": {
+    "relevance": "INDIRECT",
+    "verification": "VERIFIED",
+    "surprise_bps": -25,
+    "logical_news_alert_count": 1
+  },
+  "optional_paper_replay": {
+    "decision_at": "2026-01-08T18:20:00Z",
+    "gross_expected_return_pct": "0.45",
+    "round_trip_cost_pct": "0.12",
+    "net_expected_return_pct": "0.33",
+    "minimum_net_pct": "0.20",
+    "quote_max_age_seconds": 30,
+    "paper_signal_expires_at": "2026-01-08T18:35:00Z",
+    "cases": [
+      {
+        "case_id": "eligible",
+        "quote_observed_at": "2026-01-08T18:19:54Z",
+        "quote_age_seconds": 6,
+        "expected_action": "BUY"
+      },
+      {
+        "case_id": "stale",
+        "quote_observed_at": "2026-01-08T18:19:10Z",
+        "quote_age_seconds": 50,
+        "expected_action": "NO_SIGNAL"
+      }
+    ]
+  }
+}
