@@ -3,12 +3,12 @@
 | Item | Evidence |
 |---|---|
 | Repository | `https://github.com/Ferdaws-c/goldar`, inspected `main` at `81995e334bfcfb9a206ecf0fc26415fadde8225f`. |
-| Current stage | Discovery and architecture. The inspected Git tree had five Markdown files and no application code or product tests. |
-| Documentation change | Added this proposed build guide and module cards for Goldar. Review decisions and scope before adopting them. |
+| Current stage | G00 is READY_FOR_REVIEW. See the [discovery record](evidence/G00-discovery.md) for the first demo scope, candidate source admission and actual probes. The branch contains documentation only. |
+| Documentation change | Build guide and module cards published to the `docs/goldar-build-guide` review branch at `dad4170`. G00 adds the discovery evidence and handoff. |
 | Existing RAG | The separate Multi-Agentic RAG project is a reuse candidate. Ownership, licence, corpus rights, runtime compatibility and reusable interfaces are unverified for Goldar. |
-| Live access | No authenticated Goldar provider or Telegram delivery test was run for this guide. The Aurum rollback-mode fixture is historical feasibility evidence from a separate workspace, with workload validation still needed in Goldar. |
-| Open gates | Select an approved first source, confirm rights, confirm local runtime/storage on the target, set initial measurement budgets and review the first scope. See [risk register](DECISIONS_AND_RISKS.md#risk-register). |
-| Next authorized decision | Ferdaws and Amer review [G00](modules/G00.md), agree the first public or licensed source and narrow demo path, and decide whether any earlier Aurum material is explicitly carried over. |
+| Live access | G00 verified unauthenticated Fed calendar and monetary-policy RSS reads from the Windows host. Provider admission, continued access, live quotes and Telegram remain separate gates. |
+| Open gates | Confirm the narrow permissions and initial budgets for the Fed RSS candidate. Review the source and Windows feasibility results independently. See [risk register](DECISIONS_AND_RISKS.md#risk-register). |
+| Next decision | Amer reproduces critical [G00](modules/G00.md) checks. Ferdaws records approval or findings for the source grant and first demo, then can authorize G01 separately. |
 
 ## Evidence record for future sessions
 
