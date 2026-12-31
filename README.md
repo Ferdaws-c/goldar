@@ -1,96 +1,60 @@
 # Goldar
 
-**Autonomous Gold Market Intelligence and Decision-Support System**
+**Gold-market news, explained with evidence.**
 
-Goldar is a planned AI-powered platform for monitoring information that may influence the gold market, converting fragmented information into structured events, and producing explainable, source-backed alerts for human decision-makers.
+Goldar is a planned Windows app that groups official releases and other permitted news into events, explains why they might matter for gold, and sends verified news alerts to opted-in Telegram chats.
 
-> **Project status:** Early-stage project / architecture and MVP planning. Features described as planned are not claims of an implemented or validated production system.
+> **Current status** · Discovery is ready for review. We checked the Fed’s official feed and the Windows runtime. App development starts after [G00 is accepted](docs/build/evidence/G00-discovery.md).
 
-## Why Goldar?
+## How it works
 
-Gold-market participants face a continuous stream of economic releases, central-bank communications, geopolitical developments, financial news, and market data. Following each source independently makes it difficult to connect related events and identify which developments deserve attention.
+```mermaid
+flowchart TD
+    accTitle: How a source update becomes a Goldar news alert
+    A["Read approved sources"] --> B["Group reports and classify gold relevance"]
+    B --> C["Retrieve sources and analyze the event"]
+    C --> D{"Verified and material?"}
+    D -->|Yes| E["Show the event and send a Telegram news alert"]
+    D -->|No| F["Record why the alert was held"]
+```
 
-Goldar aims to address this information overload through an event-centric intelligence workflow:
+**MultiAgentic RAG** gives the AI agents relevant source records to work from. One agent classifies the event, another checks corroboration, and another explains possible effects on gold. Goldar checks the evidence before an alert is sent. See the [full architecture](docs/build/ARCHITECTURE.md).
 
-1. Ingest information from permitted news, official, and market-data sources.
-2. Normalize and deduplicate incoming content.
-3. Extract structured events and attach provenance.
-4. Retrieve relevant context from trusted sources and historical event records.
-5. Coordinate specialist AI agents to assess relevance, corroboration, uncertainty, and potential gold-market implications.
-6. Adapt monitoring intensity as a tracked event approaches or develops.
-7. Record a decision in the dashboard and send eligible informational alerts to opted-in Telegram chats.
+### Example · A Fed rate decision
 
-Goldar is a **decision-support tool**, not an investment adviser, trading system, or guarantee of price direction or returns.
+Goldar sees the official statement, groups duplicate reports, and compares the announcement with an earlier recorded expectation. If the evidence and alert rules pass, Telegram could show this **simulated** message.
 
-## Core capabilities (planned)
+> **Fed lowers the target range by 25 basis points**
+>
+> New range is 4.25–4.50%. The recorded expectation was a hold at 4.50–4.75%.
+>
+> Source · FOMC statement
 
-- **Multi-source ingestion:** Connectors for licensed APIs, official publications, news feeds, and available market data.
-- **Event extraction:** Turn unstructured content into timestamped, structured event records.
-- **Multi-agent analysis:** Separate tasks such as classification, source assessment, context retrieval, and impact analysis.
-- **RAG context:** Ground analysis in retrieved documents and preserve citations/provenance.
-- **Adaptive monitoring:** Prioritize follow-up collection based on event importance, uncertainty, and proximity to a known event.
-- **Evidence-backed alerts:** Show what happened, why it matters, supporting sources, confidence/uncertainty, and timestamps.
-- **Human oversight:** Keep the user responsible for interpreting information and making financial decisions.
+Read the [full Fed walkthrough](docs/build/WORKFLOWS.md#worked-fed-example) for the duplicate and correction cases. Core alerts are informational. [Paper simulation](docs/build/ROADMAP.md#conditional-extensions) is an optional phase with separate approvals and risk checks.
+
+## What we’re building
+
+Each phase ends with a working version the team can demonstrate.
+
+| Phase | What you can see working |
+|---|---|
+| 1 · Source desk | Read an official feed, open the source link, and see when the feed is stale. |
+| 2 · Event explorer | Inspect an event, its evidence, and grouped reports. |
+| 3 · Research assistant | Ask why an event matters and open the sources behind the answer. |
+| 4 · Event watch | See monitoring increase around a scheduled release and receive a Telegram news alert. |
+| 5 · Windows MVP | Run the app locally and see the measured pilot results. |
 
 ## Documentation
 
-Start with the [build guide](docs/build/README.md) for the architecture diagrams, module cards, research references and AI-assisted workflow.
-
-| Start here | Use it for |
+| Read | What you’ll find |
 |---|---|
-| [Current status](docs/build/STATE.md) | Discovery evidence, open gates and the next review |
-| [Product requirements](docs/PRODUCT_REQUIREMENTS.md) | Scope, user journey and requirements FR-01 through FR-12 |
-| [Architecture and workflows](docs/build/ARCHITECTURE.md) | Source-to-alert design, MultiAgentic RAG and data ownership |
-| [Fed-to-Telegram example](docs/build/WORKFLOWS.md#worked-fed-example) | A synthetic walkthrough of event evidence, a news alert and the optional paper decision |
-| [Roadmap and modules](docs/build/ROADMAP.md) | Small goals and a working showcase at the end of each phase |
-| [Research sources](docs/build/SOURCES.md) | Provider references and permissions to verify |
-| [Final documentation plan](docs/build/STANDARDS_AND_HANDOFF.md) | SRS, architecture, verification and release evidence |
-
-## Development principles
-
-- **Evidence first:** Every material alert should be traceable to source material.
-- **Separate facts from interpretation:** Clearly distinguish reported facts, model-generated analysis, and uncertainty.
-- **No fabricated certainty:** Missing, conflicting, or stale information must be surfaced.
-- **Human-in-the-loop:** Goldar informs users; it does not autonomously execute trades.
-- **Modular engineering:** Keep ingestion, event processing, retrieval, agent orchestration, scoring, and delivery independently testable.
-- **Security and privacy:** Protect credentials, minimize personal data, and assess applicable KVKK and licensing requirements.
-- **Reproducibility:** Version prompts, models, source records, and evaluation datasets where practical.
-
-## Initial evaluation plan
-
-The MVP should be evaluated against a curated set of historical gold-relevant events and then a controlled live-feed pilot. Initial metrics include:
-
-- Event extraction precision and recall.
-- Source attribution coverage.
-- Duplicate-event rate.
-- Alert latency.
-- False-alert rate and missed-event rate.
-- Groundedness of generated summaries.
-- Connector availability and processing cost.
-- User-rated usefulness and clarity.
-
-Targets should be set after a baseline dataset and initial measurements exist. No performance figures are claimed at this stage.
-
-## Data, legal, and safety notes
-
-Data connectors must comply with source terms, licensing, rate limits, and applicable law. Live broadcast ingestion is conditional on lawful access to a stream, transcript, captions, or licensed provider. Goldar must not bypass access controls or redistribute copyrighted content without authorization.
-
-The system should avoid collecting personal data unless necessary. Where personal data is processed, the team will assess KVKK obligations, lawful basis, retention, access controls, and data-subject rights. Financial outputs should be clearly labelled as informational decision support and should not promise returns.
+| [Build guide](docs/build/README.md) | Architecture, contracts, and the two-person AI-assisted workflow |
+| [Roadmap and module cards](docs/build/ROADMAP.md) | Small goals, dependencies, and milestone demos |
+| [Product requirements](docs/PRODUCT_REQUIREMENTS.md) | Scope, user journey, and requirement IDs |
+| [Research and source permissions](docs/build/SOURCES.md) | Official references and access checks |
+| [SRS and IEEE documentation plan](docs/build/STANDARDS_AND_HANDOFF.md) | Final deliverables and the evidence they need |
 
 ## Team
 
-- **Ferdaws Qaem** — Product direction, project coordination, requirements, architecture and documentation.
-- **Mohamad Amer Altesheh** — Technical development, integration and implementation.
-- Both team members contribute to design, development, testing and review.
-
-The team are Computer Engineering students at Istanbul Kültür University and report experience in AI, multi-agent RAG projects, machine learning, data science, cybersecurity, and software documentation and standards. The team has also participated in a Microsoft AI internship program.
-
-## Getting involved
-
-This repository is currently the documentation and planning baseline. Implementation contributions, architecture decisions, and test results should be recorded as modules are developed.
-
-For questions or collaboration, open a GitHub issue.
-
-## Disclaimer
-
-Goldar is an experimental software project. It does not provide personalized investment advice, execute trades, or guarantee market predictions or financial outcomes. Users must independently verify information and make their own decisions.
+- **Ferdaws Qaem** · Product, requirements, architecture, and documentation.
+- **Mohamad Amer Altesheh** · Engineering, integration, and testing.
