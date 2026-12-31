@@ -1,6 +1,6 @@
 # Interfaces and data contracts
 
-All names describe a proposed v1 contract. Retain the current Goldar [technical design](../TECHNICAL_DESIGN.md) for comparison. Increment schema versions for breaking changes and define migration, compatibility and rollback before consumers switch.
+All names describe a proposed v1 contract. Use this page as the design reference for field names and interface behavior. Increment schema versions for breaking changes and define migration, compatibility and rollback before consumers switch.
 
 ## Common record semantics
 

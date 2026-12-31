@@ -1,5 +1,7 @@
 # Product Requirements
 
+This document defines the Goldar MVP scope and keeps the requirements IDs used by [verification](build/VERIFICATION.md) and the [traceability matrix](build/traceability.csv). See the [build guide](build/README.md) for implementation details, source approvals and phase milestones.
+
 ## 1. Product vision
 
 Goldar aims to help users understand developments that may influence the gold market by continuously organizing relevant information into traceable events and evidence-backed decision-support alerts.
@@ -66,7 +68,7 @@ Relevant information is distributed across news services, official announcements
 3. The platform extracts and groups related events.
 4. Relevant events are enriched with retrieved context.
 5. Specialist agents produce bounded analysis.
-6. Validation and signal policy decide whether an alert is warranted.
+6. Evidence validation and alert policy decide whether to publish an informational alert or wait for more evidence.
 7. User receives a notification and opens the evidence.
 8. User reviews sources, uncertainty, and analysis, then optionally provides feedback.
 
@@ -78,6 +80,8 @@ Measure event extraction precision/recall, duplicate rate, source attribution co
 
 - Source access is available through documented APIs, RSS, licensed feeds, or authorized transcripts.
 - Provider terms permit the planned collection and storage.
-- Model providers meet security and data-handling requirements.
+- Model providers meet security and data-handling requirements. Existing MultiAgentic RAG components can be reused after rights, interface compatibility and benchmark results are reviewed.
 - Financial-domain experts can review event categories and evaluation criteria.
 - Users understand that alerts are informational and not guaranteed predictions.
+
+Forecasting and paper simulation have [separate requirements and approval gates](build/ROADMAP.md#conditional-extensions). They are outside the core MVP.

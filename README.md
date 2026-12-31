@@ -18,7 +18,7 @@ Goldar aims to address this information overload through an event-centric intell
 4. Retrieve relevant context from trusted sources and historical event records.
 5. Coordinate specialist AI agents to assess relevance, corroboration, uncertainty, and potential gold-market implications.
 6. Adapt monitoring intensity as a tracked event approaches or develops.
-7. Deliver concise, explainable alerts through a dashboard and/or messaging integration.
+7. Record a decision in the dashboard and send eligible informational alerts to opted-in Telegram chats.
 
 Goldar is a **decision-support tool**, not an investment adviser, trading system, or guarantee of price direction or returns.
 
@@ -32,43 +32,19 @@ Goldar is a **decision-support tool**, not an investment adviser, trading system
 - **Evidence-backed alerts:** Show what happened, why it matters, supporting sources, confidence/uncertainty, and timestamps.
 - **Human oversight:** Keep the user responsible for interpreting information and making financial decisions.
 
-## High-level architecture
+## Documentation
 
-```mermaid
-flowchart TD
-    A[News, official releases, market data] --> B[Source connectors]
-    B --> C[Ingestion and normalization]
-    C --> D[Deduplication and event extraction]
-    D --> E[Event store and search index]
-    E --> F[Orchestration layer]
-    F --> G[Context retrieval / RAG]
-    F --> H[Specialist AI agents]
-    G --> H
-    H --> I[Evidence and consistency checks]
-    I --> J[Signal scoring and alert policy]
-    J --> K[Dashboard / Telegram notifications]
-    L[Monitoring scheduler] --> B
-    J --> L
-    M[Human review and feedback] --> F
-```
+Start with the [build guide](docs/build/README.md) for the architecture diagrams, module cards, research references and AI-assisted workflow.
 
-See [Architecture](docs/ARCHITECTURE.md) for the detailed component design and [Technical Design](docs/TECHNICAL_DESIGN.md) for proposed interfaces, data structures, and controls.
-
-Start with the [build documentation](docs/build/README.md) for the module cards, source references, and milestone roadmap.
-
-## Repository structure
-
-```text
-goldar/
-├── README.md
-└── docs/
-    ├── ARCHITECTURE.md
-    ├── TECHNICAL_DESIGN.md
-    ├── PRODUCT_REQUIREMENTS.md
-    └── DEVELOPMENT_ROADMAP.md
-```
-
-The repository currently establishes the product and engineering documentation baseline. Implementation modules will be added incrementally and documented as they become available.
+| Start here | Use it for |
+|---|---|
+| [Current status](docs/build/STATE.md) | Discovery evidence, open gates and the next review |
+| [Product requirements](docs/PRODUCT_REQUIREMENTS.md) | Scope, user journey and requirements FR-01 through FR-12 |
+| [Architecture and workflows](docs/build/ARCHITECTURE.md) | Source-to-alert design, MultiAgentic RAG and data ownership |
+| [Fed-to-Telegram example](docs/build/WORKFLOWS.md#worked-fed-example) | A synthetic walkthrough of event evidence, a news alert and the optional paper decision |
+| [Roadmap and modules](docs/build/ROADMAP.md) | Small goals and a working showcase at the end of each phase |
+| [Research sources](docs/build/SOURCES.md) | Provider references and permissions to verify |
+| [Final documentation plan](docs/build/STANDARDS_AND_HANDOFF.md) | SRS, architecture, verification and release evidence |
 
 ## Development principles
 

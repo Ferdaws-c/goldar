@@ -40,7 +40,11 @@ The machine-readable rows are in [traceability.csv](traceability.csv). FR IDs ar
 | Delivery and recovery | Track outcome by queued, sent, retryable, expired, permanent failure or unknown. Report duplicates and stale sends separately. |
 | Forecast extension | Record out-of-sample MAE, Brier score or log loss and calibration, plus returns after costs, drawdown and signal coverage. Compare against simple prediction, cash and passive gold on identical dates/data. |
 
-Start with lexical retrieval and single-pass evidence checks as the comparison. Freeze source permissions, label definitions, training/development split and untouched evaluation subset before measuring gains. Measure the same questions and report uncertainty. Keep modeled timing, fixture delivery and actual provider tests distinguishable. Qualify a model only prospectively. Protect the holdout after evaluation.
+Start with lexical retrieval and single-pass evidence checks as the comparison. Freeze source permissions, label definitions, training/development split and untouched evaluation subset before measuring gains. Measure the same questions and report uncertainty. Keep modeled timing, fixture delivery and actual provider tests distinguishable. Report Turkish and English grounding and classification results separately if both languages are in the pilot. Qualify a model only prospectively. Protect the holdout after evaluation.
+
+## Operational evidence
+
+Use one correlation ID across collection, event processing and delivery. Capture source freshness, queue depth, per-stage latency, model usage and cost, suppression reasons, and delivery status. Omit credentials, raw licensed text and unnecessary personal information from telemetry. Check dependency updates, retention and restore procedures before release.
 
 ## Release evidence
 
