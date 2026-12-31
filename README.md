@@ -2,11 +2,21 @@
 
 **Gold-market news, explained with evidence.**
 
-Goldar is a planned Windows app that groups official releases and other permitted news into events, explains why they might matter for gold, and sends verified news alerts to opted-in Telegram chats.
+Goldar is a Windows app in development. Its goal is to group official releases and other permitted news into events, explain why they might matter for gold, and send verified news alerts to opted-in Telegram chats.
 
-> **Current status** · Discovery is ready for review. We checked the Fed’s official feed and the Windows runtime. App development starts after [G00 is accepted](docs/build/evidence/G00-discovery.md).
+> **Current status** · [G00 discovery is accepted](docs/build/evidence/G00-discovery.md). The [G01 Windows app](goldar/README.md) opens in fixture mode and shows the local service status.
 
-## How it works
+## Run the Windows app
+
+Start the app from PowerShell at the root of your checkout.
+
+```powershell
+py -3.13 -m goldar
+```
+
+Open [the local dashboard](http://127.0.0.1:8765/). Press **Ctrl+C** in the terminal to stop. See the [Windows setup guide](goldar/README.md) for the health URL, tested Python build and verification command.
+
+## Planned workflow
 
 ```mermaid
 flowchart TD

@@ -21,13 +21,15 @@ Use this proposed matrix from the first module. Each test has a stable ID, expec
 | QR-01 · Reliability | Provider failure shows degraded state. Crash/restart resumes a durable checkpoint. Restore reconciles event and alert records. | T-13 | G03, G11, G14 |
 | QR-02 · Security and privacy | Contents cannot expand tool privileges. Secrets and raw licensed text stay out of logs and artifacts. Test permissions, outbound hosts, retention and deletion. | T-14 | G02, G09, G12, G14 |
 | QR-03 · Performance and resource budget | Record p50/p95 at allowed load, CPU/RAM/disk/runtime and API/model cost. Set thresholds before qualification using an approved baseline. | T-15 | G13, G14 |
-| QR-04 · Reproducibility | A labeled replay reuses the same inputs, configuration hashes, versions and clock. Record any provider/model nondeterminism and tolerance. | T-16 | G13, G15 |
-| QR-05 · Maintainability and access | Fresh Windows install, clear degraded states, keyboard-readable UI and reviewed module contracts. | T-17 | G04, G14, G15 |
+| QR-04 · Reproducibility | A labeled replay reuses the same inputs, configuration hashes, versions and clock. Record any provider/model nondeterminism and tolerance. | T-16 | G01, G13, G15 |
+| QR-05 · Maintainability and access | Fresh Windows install, clear degraded states, keyboard-readable UI and reviewed module contracts. | T-17 | G01, G04, G14, G15 |
 | XR-01 · Forecast research | Frozen chronological splits, benchmark, ablation, costs and untouched holdout reproduce. | T-X01 | X01, X02 |
 | XR-02 · Paper ledger | Exact fill/fee/position reconciliation and a duplicate request yielding one fill. | T-X02 | X03 |
 | XR-03 · Paper signals | Successful eligible paper action vs stale quote, absent model or failed risk yielding NO_SIGNAL. | T-X03 | X04 |
 
 The machine-readable rows are in [traceability.csv](traceability.csv). FR IDs are from the current PRD. QR and XR rows are proposed refinements. Formal adoption uses the team review in [standards and handoff](STANDARDS_AND_HANDOFF.md).
+
+[G01 Windows setup evidence](evidence/G01-windows-setup.md) covers the initial runtime, launch path, browser screen, and safe failures for T-16 and T-17. Full replay and release verification come in the later modules listed above.
 
 ## Metrics
 

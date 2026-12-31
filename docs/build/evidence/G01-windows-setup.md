@@ -1,0 +1,28 @@
+# G01 Windows app setup evidence
+
+**Status:** IN_PROGRESS. The owner accepted G00 and authorized G01 in the project conversation on 2026-12-31 UTC. G01 covers the loopback fixture app and initial QR-04 and QR-05 checks. Base revision is `603425d488794d4d6dfed372167ab0c50e6a0879`. Codex implemented and ran the local checks. Independent review and owner acceptance of G01 are pending.
+
+## Reproduce
+
+From the checkout root in PowerShell, launch the app.
+
+```powershell
+py -3.13 -B -m goldar
+```
+
+Open [the dashboard](http://127.0.0.1:8765/) and [health JSON](http://127.0.0.1:8765/health). Use `--port 0` for a free listener and read the assigned URL from the terminal. Press Ctrl+C to stop. Run the full suite with `py -3.13 -B -m unittest discover -s tests -v`.
+
+## Local Windows checks
+
+| Check | Expected | Observed |
+|---|---|---|
+| Test suite | Dashboard and health shapes, UTC, Git revision, HEAD, safe errors, loopback, invalid port and occupied port all behave as documented. | PASS · 8 tests on Windows 10 build 19045 AMD64 using Python 3.13.7. First run took 1.478 seconds. |
+| Actual launch and Chrome dashboard · 14:09 UTC | CLI announces URL. Browser displays Fixture mode, Running status, Git revision, and health link. | PASS · Started through the Python launcher on an assigned loopback port. Headless Chrome at 390 px width loaded the expected page and fields. `GET /health` returned HTTP 200, JSON, and UTC timestamps. This first check reported base HEAD while working-tree changes were under test. |
+| Windows console stop | Ctrl+C reports clean shutdown and closes the listener. | PASS · An isolated Windows console probe sent CTRL_C_EVENT to the app. Goldar printed its stop message, exited with code 0 and refused a subsequent connection on the assigned port. |
+| Dependency setup | Clean launch needs Python and checked-in files. | Python 3.13.7 is pinned for hosted checks. The app uses zero third-party Python packages. |
+
+## Publication and review
+
+The [Windows workflow](../../../.github/workflows/windows.yml) runs the app checks on a GitHub-hosted Windows runner. The hosted run starts after the app branch is pushed. A clean checkout retest and the hosted result are separate evidence items.
+
+The first-source collector and its live permissions are in [G02](../modules/G02.md). This module is a local fixture screen with no external calls. To review G01, reproduce startup, the browser health screen, and one invalid-port or shutdown check, then record the outcome in the [handoff](../STATE.md).

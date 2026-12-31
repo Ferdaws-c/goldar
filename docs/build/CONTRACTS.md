@@ -21,7 +21,9 @@ Use stable opaque IDs, version numbers, `schema_version`, UTC RFC 3339 timestamp
 
 ### Web/API surface
 
-Start with loopback endpoints `GET /health`, `GET /sources`, `GET /events`, `GET /events/{event_id}`, and `GET /alerts`. Define UTC serialization, cursor pagination and source-age labels. Add settings, feedback and opt-in routes when their authorization model is defined. Mutation requires an authorized user and validation. Errors return a safe `code`, `message`, `correlation_id` and a retriable flag. Never embed upstream secrets or response bodies in errors shown to users.
+G01 implements the loopback dashboard at `GET /` and `GET /health`. Health returns `status`, `mode`, `version`, `revision`, `started_at`, and `checked_at`. Times are UTC, and `revision` is the Git HEAD or `null` when unavailable. In fixture mode `status=ok` means the web process is responding. Feed observations and future trading capabilities have separate evidence.
+
+Later modules add loopback endpoints `GET /sources`, `GET /events`, `GET /events/{event_id}`, and `GET /alerts`. Define UTC serialization, cursor pagination and source-age labels. Add settings, feedback and opt-in routes when their authorization model is defined. Mutation requires an authorized user and validation. Errors return a safe `code`, `message`, `correlation_id` and a retriable flag. Never embed upstream secrets or response bodies in errors shown to users.
 
 ### Durable writes
 

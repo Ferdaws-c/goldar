@@ -1,6 +1,6 @@
 # G00 discovery and feasibility record
 
-**Status:** READY_FOR_REVIEW. Discovery probes executed on 2026-12-31 UTC. Goldar planning baseline is `81995e3`. Build guide snapshot at the time of the probes is `dad4170`. Codex prepared the evidence. Ferdaws owns scope and source admission. Amer is the proposed reviewer and can reproduce the probes on the deployment machine. Review and acceptance are pending.
+**Status:** ACCEPTED by Ferdaws in the project conversation on 2026-12-31 UTC, with separate authorization to start G01. Discovery probes ran on the same date. The baseline was `81995e3` and the build guide snapshot was `dad4170`. Codex prepared the evidence. A separate reproduction by Amer has not been recorded.
 
 ## First user journey
 
@@ -57,4 +57,4 @@ For reproduction, use a temporary on-disk database and run `PRAGMA journal_mode`
 | FR-09 · T-09 | Calendars and standard/daylight time handling sampled. Scheduler, monitoring tiers and cooldown are pending G06 and G11. No precise release time is inferred from a date-only calendar entry. |
 | QR-02 · T-14 | Minimal source grant proposed. No authentication or provider content persisted in discovery. Runtime enforcement, retention, private data and permission tests belong to the relevant later modules. |
 
-Decision for review: approve the one-source Windows showcase, metadata-only access and proposed limits. Amer independently reproduces the scope-critical source and Windows tests. Ferdaws then records acceptance or specific findings in the [current handoff](../STATE.md). G01 requires a separate authorization.
+The owner accepted the discovery gate and authorized G01. The [current handoff](../STATE.md) records the next decision. Enabling the live collector remains subject to the source grant review in G02.

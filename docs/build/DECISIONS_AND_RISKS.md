@@ -12,6 +12,10 @@ Status PROPOSED indicates a design for team review. The decisions below are not 
 | ADR-G06 | Reserve “paper signal” for a separately approved extension. Core uses verified informational EventAlert decisions. | Owner-approved scope revision with eligible data, validated model, paper risk policy and traceability. |
 | ADR-G07 | Use 29148, 42010 and 29119-3 as references for an evidence-linked final document set. Keep working requirements and architecture current as the build proceeds. | A course, sponsor or institution specifies a different required format. |
 
+## G01 runtime decision
+
+**ADR-G08 · Local fixture app on Python 3.13.** G01 uses the standard-library HTTP server bound to loopback. It pins Python 3.13.7 for Windows CI and has zero external Python dependencies. This supports the first screen and health contract on the G00-tested runtime. Revisit the server before the app requires non-local deployment or write endpoints, and qualify any replacement against the same health contract. See the [Windows run guide](../../goldar/README.md) and [G01 evidence](evidence/G01-windows-setup.md).
+
 ## Risk register
 
 | Risk | Impact | Action and owner |
