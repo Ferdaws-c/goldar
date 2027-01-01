@@ -3,7 +3,7 @@
 | Item | Evidence |
 |---|---|
 | Repository | `https://github.com/Ferdaws-c/goldar`. G02 is based on the verified G01 branch at `7d431f4`. |
-| Current stage | [G00](evidence/G00-discovery.md) and [G01](modules/G01.md) are ACCEPTED by the owner. [G02](modules/G02.md) is IN_PROGRESS while hosted verification is recorded. |
+| Current stage | [G00](evidence/G00-discovery.md) and [G01](modules/G01.md) are ACCEPTED by the owner. [G02](modules/G02.md) is READY_FOR_REVIEW. The live Fed probe, clean Windows checkout and hosted workflow passed. See [verification evidence](evidence/G02-fed-rss.md). |
 | Documentation change | The [build guide](README.md) owns the current architecture, contracts and roadmap. The original pages now link to those references. Product requirement IDs and priorities carry forward. [G00 discovery evidence](evidence/G00-discovery.md) remains available for review. |
 | Existing RAG | The separate Multi-Agentic RAG project is a reuse candidate. Ownership, licence, corpus rights, runtime compatibility and reusable interfaces are unverified for Goldar. |
 | Live access | G02 collected 15 approved metadata items from the Fed’s Monetary Policy RSS feed. Other providers and collection modes are listed in the [hybrid source plan](ROADMAP.md#hybrid-source-plan). |

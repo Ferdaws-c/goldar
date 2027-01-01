@@ -1,6 +1,6 @@
 # G02 Fed RSS verification
 
-**Status:** IN_PROGRESS. Ferdaws accepted G01 and authorized G02 with the Fed RSS feed in the project conversation on 2027-01-01 UTC. Codex implemented and ran the checks. Independent review and owner acceptance of G02 are pending.
+**Status:** READY_FOR_REVIEW. Ferdaws accepted G01 and authorized G02 with the Fed RSS feed in the project conversation on 2027-01-01 UTC. Codex implemented and ran the checks. Independent review and owner acceptance of G02 are pending.
 
 ## Source grant
 
@@ -17,7 +17,8 @@
 
 - **Live provider check · PASS.** On Windows with Python 3.13.7 at 18:02:13 UTC, the actual CLI returned 15 admissible records, zero skips, and a measured elapsed time of 393 ms for that run. One [sample release](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm) published at 2026-12-30 19:00 UTC carried the source grant reference. An immediate repeat from a new process returned `local_quota` before network I/O.
 - **Offline regression · PASS.** `py -3.13 -B -m unittest discover -s tests -v` passed 19 tests after correcting a missing validator import uncovered on the first run. G02 tests cover field and provenance restrictions, refused redirects, denied and expired grants, malformed XML and DTD refusal, streamed size limits, conditional 304, retryable timeouts, concurrent quota enforcement, and simulated 429 backoff. The live provider check observed neither a 304 nor a 429.
-- **Hosted Windows CI.** Pending push.
+- **Clean Windows checkout · PASS.** A fresh clone of the GitHub branch at `4c4bf2a` ran all 19 tests and remained clean.
+- **Hosted Windows CI · PASS.** The `windows-smoke` job on `windows-2025` ran the pinned Python 3.13.7 setup and the offline regression suite successfully on `4c4bf2a`. [GitHub Actions run 53177623103](https://github.com/Ferdaws-c/goldar/actions/runs/53177623103).
 - **Reproduction.** Use the [run guide](../../../goldar/README.md#read-the-fed-feed) on Windows. The manual CLI returns the count by default. Request titles and links explicitly for local review. No raw provider response was stored.
 
-The collector advances neither a durable item checkpoint nor a replay timeline. G03 owns that integration. See [current handoff](../STATE.md) for the review gate.
+This evidence covers FR-01 / T-01 and the source intake checks for QR-02 / T-14. G03 owns durable item checkpoints and the replay timeline. See [current handoff](../STATE.md) for the review gate.
