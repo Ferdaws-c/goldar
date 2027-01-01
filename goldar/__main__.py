@@ -1,4 +1,4 @@
-"""Run the Goldar fixture dashboard from a local checkout."""
+"""Run the Goldar Source Desk from a local checkout."""
 
 import argparse
 import sys
@@ -8,7 +8,7 @@ from .server import DEFAULT_PORT, LOOPBACK, GoldarServer
 
 def main() -> int:
     """Validate the runtime and listen until the operator stops the app."""
-    parser = argparse.ArgumentParser(description="Run the local Goldar fixture dashboard.")
+    parser = argparse.ArgumentParser(description="Run the local Goldar Source Desk.")
     parser.add_argument(
         "--port",
         type=int,
@@ -28,7 +28,7 @@ def main() -> int:
         return 1
 
     with server:
-        print(f"Goldar fixture mode: http://{LOOPBACK}:{server.server_port}/", flush=True)
+        print(f"Goldar Source Desk: http://{LOOPBACK}:{server.server_port}/", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

@@ -9,9 +9,12 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from string import Template
+from urllib.parse import parse_qs
 from uuid import uuid4
 
 from . import __version__
+from .source_desk import SourceDesk
+from .source_policy import SourceFailure
 
 DEFAULT_PORT = 8765
 LOOPBACK = "127.0.0.1"
@@ -43,18 +46,22 @@ def checkout_revision(root: Path) -> str | None:
 
 
 class GoldarServer(ThreadingHTTPServer):
-    """A loopback-only, read-only application for fixture development."""
+    """A loopback-only dashboard and saved-source API."""
 
     # Avoid Windows SO_REUSEADDR permitting competing listeners on one port.
     allow_reuse_address = False
 
-    def __init__(self, port: int) -> None:
+    def __init__(self, port: int, *, desk: SourceDesk | None = None) -> None:
         package_dir = Path(__file__).resolve().parent
         self.revision = checkout_revision(package_dir.parent)
         self.started_at = utc_timestamp()
+        self.desk = desk if desk is not None else SourceDesk.for_current_user()
+        self.assets = {
+            "/source-desk.css": ("text/css; charset=utf-8", (package_dir / "source-desk.css").read_bytes()),
+            "/source-desk.js": ("text/javascript; charset=utf-8", (package_dir / "source-desk.js").read_bytes()),
+        }
         template = Template((package_dir / "dashboard.html").read_text(encoding="utf-8"))
         self.dashboard = template.substitute(
-            mode=MODE.capitalize(),
             version=__version__,
             revision=escape(self.revision or "Unavailable"),
             started_at=self.started_at,
@@ -74,7 +81,7 @@ class GoldarServer(ThreadingHTTPServer):
 
 
 class GoldarHandler(BaseHTTPRequestHandler):
-    """Expose only the local dashboard and health routes."""
+    """Expose local dashboard assets, liveness and saved-source routes."""
 
     server: GoldarServer
     timeout = 5
@@ -98,29 +105,51 @@ class GoldarHandler(BaseHTTPRequestHandler):
             self.error_response(HTTPStatus.BAD_REQUEST, "invalid_host", "Use the local Goldar URL.")
             return
 
-        path = self.path.partition("?")[0]
+        path, _, query = self.path.partition("?")
         if path == "/":
             self.respond(HTTPStatus.OK, "text/html; charset=utf-8", self.server.dashboard)
         elif path == "/health":
             self.respond_json(HTTPStatus.OK, self.server.health())
+        elif path == "/sources":
+            self.sources(query)
+        elif path in self.server.assets:
+            self.respond(HTTPStatus.OK, *self.server.assets[path])
         else:
             self.error_response(HTTPStatus.NOT_FOUND, "not_found", "This Goldar route does not exist.")
+
+    def sources(self, query: str) -> None:
+        """Serve a page of the source read model without starting intake."""
+        try:
+            params = parse_qs(query, keep_blank_values=True, strict_parsing=True, max_num_fields=1)
+            if params and set(params) != {"cursor"}:
+                raise ValueError
+        except ValueError:
+            self.error_response(HTTPStatus.BAD_REQUEST, "invalid_source_query", "Use at most one source cursor.")
+            return
+
+        try:
+            page = self.server.desk.page(params["cursor"][0] if params else None)
+        except SourceFailure as error:
+            status = HTTPStatus.BAD_REQUEST if error.code == "invalid_page_cursor" else HTTPStatus.SERVICE_UNAVAILABLE
+            self.error_response(status, error.code, str(error), retriable=error.retriable)
+            return
+        self.respond_json(HTTPStatus.OK, page)
 
     def send_error(self, code: int, message: str | None = None, explain: str | None = None) -> None:
         """Keep the server's parser and unsupported-method errors free of request data."""
         status = HTTPStatus(code)
         self.error_response(status, "http_error", status.phrase)
 
-    def error_response(self, status: HTTPStatus, code: str, message: str) -> None:
+    def error_response(self, status: HTTPStatus, code: str, message: str, *, retriable: bool = False) -> None:
         """Send a stable, safe error envelope."""
         self.respond_json(status, {
             "code": code,
             "message": message,
             "correlation_id": uuid4().hex,
-            "retriable": False,
+            "retriable": retriable,
         })
 
-    def respond_json(self, status: HTTPStatus, data: Mapping[str, str | bool | None]) -> None:
+    def respond_json(self, status: HTTPStatus, data: Mapping[str, object]) -> None:
         """Write UTF-8 JSON using the common response headers."""
         self.respond(status, "application/json; charset=utf-8", json.dumps(dict(data)).encode("utf-8"))
 
@@ -133,11 +162,11 @@ class GoldarHandler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header(
             "Content-Security-Policy",
-            "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'",
+            "default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'",
         )
         self.end_headers()
         if self.command != "HEAD":
             self.wfile.write(body)
 
     def log_message(self, format: str, *args: object) -> None:
-        """Avoid retaining client-supplied request lines in fixture mode."""
+        """Avoid retaining client-supplied request lines."""

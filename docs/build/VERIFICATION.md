@@ -33,6 +33,8 @@ The machine-readable rows are in [traceability.csv](traceability.csv). FR IDs ar
 
 [G03 storage evidence](evidence/G03-fed-storage.md) covers T-02 provenance, the exact-repeat portion of T-03, the source storage portion of T-05, and the local restart and restore portion of T-13.
 
+[G04 Source Desk evidence](evidence/G04-source-desk.md) covers the source-health, links, keyboard controls and offline-state portions of T-11 and T-17.
+
 ## Metrics
 
 | Measure | Definition and comparison |

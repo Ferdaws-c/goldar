@@ -3,50 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Goldar · Local dashboard</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      font-family: system-ui, sans-serif;
-      background: #141717;
-      color: #f4f3ed;
-    }
-    body { margin: 0; }
-    main { max-width: 44rem; margin: 0 auto; padding: clamp(2rem, 8vw, 5rem) 1.25rem; }
-    h1 { margin: 0; font: 600 clamp(2.5rem, 8vw, 4rem) Georgia, serif; }
-    h2 { margin: 0; font-size: 1.2rem; }
-    p { color: #c8cbc5; line-height: 1.55; }
-    .summary { margin: .65rem 0 1.75rem; }
-    section { border: 1px solid #474c45; border-radius: .85rem; background: #1e2320; padding: 1.25rem; }
-    .heading { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
-    .status { background: #2b4633; color: #d7f2d9; border-radius: 1rem; padding: .3rem .75rem; font-size: .875rem; }
-    dl { margin: 1rem 0 0; }
-    dl > div { display: grid; grid-template-columns: minmax(6rem, 1fr) 2fr; gap: .75rem; border-top: 1px solid #474c45; padding: .7rem 0; }
-    dt { color: #c8cbc5; }
-    dd { margin: 0; overflow-wrap: anywhere; }
-    a { color: #f4d48b; text-underline-offset: .25em; }
-    a:focus-visible { outline: 2px solid #f4d48b; outline-offset: .25rem; }
-    @media (max-width: 24rem) {
-      dl > div { grid-template-columns: 1fr; gap: .25rem; }
-    }
-  </style>
+  <title>Goldar · Source Desk</title>
+  <link rel="stylesheet" href="/source-desk.css">
+  <script src="/source-desk.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1>Goldar</h1>
-    <p class="summary">$mode mode · Local app setup</p>
-    <section aria-labelledby="status-title">
-      <div class="heading">
-        <h2 id="status-title">App status</h2>
-        <span class="status">Running</span>
+  <a class="skip" href="#source-desk">Skip to source desk</a>
+  <header class="topbar">
+    <div class="frame nav">
+      <span class="brand">Goldar</span>
+      <a href="/health">App health</a>
+    </div>
+  </header>
+  <main class="frame" id="source-desk" tabindex="-1">
+    <div class="intro">
+      <div>
+        <h1>Source Desk</h1>
+        <p>Saved releases from the Federal Reserve’s Monetary Policy RSS feed.</p>
       </div>
-      <dl>
-        <div><dt>Version</dt><dd>$version</dd></div>
-        <div><dt>Git revision</dt><dd><code>$revision</code></dd></div>
-        <div><dt>Started (UTC)</dt><dd><time datetime="$started_at">$started_at</time></dd></div>
+      <button class="secondary" id="refresh" type="button">Refresh view</button>
+    </div>
+    <section class="panel" aria-labelledby="source-title">
+      <div class="panel-heading">
+        <h2 id="source-title">Federal Reserve Board</h2>
+        <span class="badge" id="freshness" data-tone="neutral">Loading</span>
+      </div>
+      <dl class="metrics">
+        <div><dt>Last successful check</dt><dd id="last-success">—</dd></div>
+        <div><dt>Last attempt</dt><dd id="last-attempt">—</dd></div>
+        <div><dt>Next intake</dt><dd id="retry">—</dd></div>
       </dl>
+      <p class="notice" id="notice" role="status"></p>
     </section>
-    <p><a href="/health">View health JSON</a></p>
+    <section class="panel records" aria-labelledby="records-title">
+      <div class="panel-heading">
+        <div>
+          <h2 id="records-title">Saved releases</h2>
+          <p class="muted" id="record-count">Reading the local store</p>
+        </div>
+        <span class="badge" id="origin" data-tone="neutral">Local data</span>
+      </div>
+      <noscript><p><a href="/sources">Open the local source data as JSON</a>.</p></noscript>
+      <div id="empty" class="empty" hidden>
+        <h3 id="empty-title">No saved releases</h3>
+        <p id="empty-detail">Run one intake from PowerShell, then refresh this view.</p>
+        <code id="intake-command">py -3.13 -m goldar.ingest_fed</code>
+      </div>
+      <ol class="release-list" id="releases"></ol>
+      <button class="secondary more" id="more" type="button" hidden>Show more releases</button>
+    </section>
+    <footer>
+      <span>App version $version</span>
+      <span>Started <time datetime="$started_at">$started_at</time></span>
+      <span>Revision <code>$revision</code></span>
+    </footer>
   </main>
 </body>
 </html>

@@ -23,7 +23,9 @@ Use stable opaque IDs, version numbers, `schema_version`, UTC RFC 3339 timestamp
 
 G01 implements the loopback dashboard at `GET /` and `GET /health`. Health returns `status`, `mode`, `version`, `revision`, `started_at`, and `checked_at`. Times are UTC, and `revision` is the Git HEAD or `null` when unavailable. In fixture mode `status=ok` means the web process is responding. Feed observations and future trading capabilities have separate evidence.
 
-Later modules add loopback endpoints `GET /sources`, `GET /events`, `GET /events/{event_id}`, and `GET /alerts`. Define UTC serialization, cursor pagination and source-age labels. Add settings, feedback and opt-in routes when their authorization model is defined. Mutation requires an authorized user and validation. Errors return a safe `code`, `message`, `correlation_id` and a retriable flag. Never embed upstream secrets or response bodies in errors shown to users.
+G04 adds `GET /sources` for the loopback Source Desk. It returns `checked_at`, a `source` summary, up to 25 `records` per page, and `next_cursor`. Pass `?cursor=<next_cursor>` for the next page. The source includes publisher, saved-data mode, freshness, last successful feed check, latest attempt, retry state, and record counts. The releases contain the latest retained revision of each canonical item, the original Fed URL, and publication, receipt and availability timestamps in UTC. The endpoint reads the SQLite snapshots without collecting or changing records. Freshness measures time since the last successful feed check, with a one-hour stale threshold for the manual MVP.
+
+Later modules add loopback endpoints `GET /events`, `GET /events/{event_id}`, and `GET /alerts`. Add settings, feedback and opt-in routes when their authorization model is defined. Mutation requires an authorized user and validation. Errors return a safe `code`, `message`, `correlation_id` and a retriable flag. Never embed upstream secrets or response bodies in errors shown to users.
 
 ### G02 Fed intake
 

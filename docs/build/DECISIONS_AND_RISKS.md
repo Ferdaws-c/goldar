@@ -24,6 +24,10 @@ Status PROPOSED indicates a design for team review. The decisions below are not 
 
 **ADR-G10 · Fed metadata and its checkpoint share a rollback-mode transaction.** Keep the quota database separate. Use rollback DELETE journaling, FULL synchronization, explicit schema versioning, and an exclusive logical intake lease. Content identity follows the canonical release URL scoped to the authority. Material corrections are retained as revisions. The [retention and recovery evidence](evidence/G03-fed-storage.md) covers the first-source trust boundary. Revisit journaling or migration behavior after measured contention and a verified SQLite upgrade.
 
+## G04 read model decision
+
+**ADR-G11 · Source health follows the last successful check.** The loopback Source Desk reads a bounded page of retained releases and the G03 checkpoint. It reports source freshness independently of app liveness, attempt failure, and quota cooldown. Use a one-hour stale threshold for the manual MVP, then revisit it when monitored schedules are measured in G11. The [G04 evidence](evidence/G04-source-desk.md) records the UI and API checks.
+
 ## Risk register
 
 | Risk | Impact | Action and owner |

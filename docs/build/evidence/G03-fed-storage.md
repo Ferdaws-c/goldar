@@ -1,6 +1,6 @@
 # G03 Fed metadata storage verification
 
-**Status:** READY_FOR_REVIEW. Ferdaws accepted G02 and authorized G03 on 2027-01-01 UTC in the project conversation. Work starts from `e856fb4`. Codex implemented the storage change and ran the checks. Independent review and owner acceptance of G03 are pending.
+**Status:** ACCEPTED by Ferdaws in the project conversation on 2027-01-01 UTC. Ferdaws accepted G02 and authorized G03 on 2027-01-01 UTC in the project conversation. Work starts from `e856fb4`. Codex implemented the storage change and ran the checks. Separate reproduction by Amer was not recorded. The owner also authorized G04.
 
 ## Run the intake
 
@@ -10,7 +10,7 @@ py -3.13 -m goldar.ingest_fed --status
 py -3.13 -B -m unittest discover -s tests -v
 ```
 
-The first command charges the existing G02 quota, reads the Fed RSS once and commits the batch. Status reads local counts and the last successful checkpoint. The database is `%LOCALAPPDATA%\Goldar\sources.sqlite3`. The browser source list is G04.
+The first command charges the existing G02 quota, reads the Fed RSS once and commits the batch. Status reads local counts and the last successful checkpoint. The database is `%LOCALAPPDATA%\Goldar\sources.sqlite3`. The [G04 Source Desk](G04-source-desk.md) reads the retained data.
 
 ## Retention and identity
 

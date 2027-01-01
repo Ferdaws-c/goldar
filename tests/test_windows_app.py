@@ -48,11 +48,11 @@ class AppTest(unittest.TestCase):
         finally:
             connection.close()
 
-    def test_dashboard_shows_fixture_status_and_build(self) -> None:
+    def test_dashboard_shows_source_desk_and_build(self) -> None:
         status, headers, body = self.request("/")
         self.assertEqual(status, HTTPStatus.OK)
         self.assertEqual(headers["Content-Type"], "text/html; charset=utf-8")
-        self.assertIn(b"Fixture mode", body)
+        self.assertIn(b"Source Desk", body)
         self.assertIn(b'href="/health"', body)
         self.assertIn(__version__.encode(), body)
         self.assertIn((self.server.revision or "Unavailable").encode(), body)
