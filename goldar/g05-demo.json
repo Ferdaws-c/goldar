@@ -1,0 +1,105 @@
+{
+  "as_of": "2027-01-09T17:00:00Z",
+  "reports": [
+    {
+      "id": "fed-release",
+      "source": "fed_monetary_policy",
+      "origin": "fed-board",
+      "title": "Fed unexpectedly cuts rates after its policy decision",
+      "published_at": "2027-01-08T18:00:00Z",
+      "expected": "INDIRECT",
+      "event_ref": "jan-fed-decision"
+    },
+    {
+      "id": "fed-mirror",
+      "source": "mirror-wire",
+      "origin": "fed-board",
+      "title": "Fed cuts its policy rate in January",
+      "published_at": "2027-01-08T18:03:00Z",
+      "expected": "INDIRECT",
+      "event_ref": "jan-fed-decision"
+    },
+    {
+      "id": "reserve-tr",
+      "source": "demo-tr",
+      "origin": "demo-tr",
+      "title": "Türkiye Cumhuriyet Merkez Bankası altın rezervlerini artırdı",
+      "published_at": "2027-01-08T15:00:00Z",
+      "expected": "DIRECT"
+    },
+    {
+      "id": "gold-award",
+      "source": "demo-culture",
+      "origin": "demo-culture",
+      "title": "Film wins a gold award at the annual festival",
+      "published_at": "2027-01-08T14:00:00Z",
+      "expected": "UNRELATED"
+    },
+    {
+      "id": "gold-medal-tr",
+      "source": "demo-sport",
+      "origin": "demo-sport",
+      "title": "Türk sporcu altın madalya kazandı",
+      "published_at": "2027-01-08T14:05:00Z",
+      "expected": "UNRELATED"
+    },
+    {
+      "id": "reserve-rumor",
+      "source": "unknown-report",
+      "origin": null,
+      "title": "Unconfirmed report of a central bank gold sale",
+      "published_at": "2027-01-08T16:00:00Z",
+      "expected": "NEEDS_REVIEW"
+    },
+    {
+      "id": "conflict-raise",
+      "source": "demo-wire-a",
+      "origin": "wire-a",
+      "title": "ECB raises rates at its policy meeting",
+      "published_at": "2027-01-08T16:01:00Z",
+      "expected": "INDIRECT",
+      "event_ref": "jan-ecb-disputed"
+    },
+    {
+      "id": "conflict-cut",
+      "source": "demo-wire-b",
+      "origin": "wire-b",
+      "title": "ECB cuts rates at its policy meeting",
+      "published_at": "2027-01-08T16:03:00Z",
+      "expected": "INDIRECT",
+      "event_ref": "jan-ecb-disputed"
+    },
+    {
+      "id": "gold-report",
+      "source": "demo-wire",
+      "origin": "wire-main",
+      "title": "Spot gold prices rise in afternoon trading",
+      "published_at": "2027-01-08T17:00:00Z",
+      "expected": "DIRECT"
+    },
+    {
+      "id": "gold-copy",
+      "source": "demo-syndicate",
+      "origin": "wire-main",
+      "title": "Spot gold prices rise in afternoon trading!",
+      "published_at": "2027-01-08T17:15:00Z",
+      "expected": "DIRECT"
+    },
+    {
+      "id": "gold-later",
+      "source": "demo-wire",
+      "origin": "wire-main",
+      "title": "Spot gold prices rise in afternoon trading",
+      "published_at": "2027-01-09T16:00:00Z",
+      "expected": "DIRECT"
+    },
+    {
+      "id": "unknown-context",
+      "source": "demo-brief",
+      "origin": null,
+      "title": "Officials met on Tuesday",
+      "published_at": "2027-01-08T17:00:00Z",
+      "expected": "NEEDS_REVIEW"
+    }
+  ]
+}

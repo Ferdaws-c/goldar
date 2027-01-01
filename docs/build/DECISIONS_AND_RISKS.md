@@ -28,6 +28,10 @@ Status PROPOSED indicates a design for team review. The decisions below are not 
 
 **ADR-G11 · Source health follows the last successful check.** The loopback Source Desk reads a bounded page of retained releases and the G03 checkpoint. It reports source freshness independently of app liveness, attempt failure, and quota cooldown. Use a one-hour stale threshold for the manual MVP, then revisit it when monitored schedules are measured in G11. The [G04 evidence](evidence/G04-source-desk.md) records the UI and API checks.
 
+## G05 classification decision
+
+**ADR-G12 · Explainable headline rules before learned classification.** Evaluate human-labeled English and Turkish examples with an explicit review fallback. Use the official Fed URL to preserve distinct releases, exact-title grouping for unanchored synthetic candidates, and reviewed event references for broader grouping. Carry forward source origins and evidence revisions. Treat labels as relevance hypotheses. The [G05 evidence](evidence/G05-event-classification.md) documents examples and known coverage limits.
+
 ## Risk register
 
 | Risk | Impact | Action and owner |

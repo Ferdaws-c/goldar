@@ -1,6 +1,6 @@
 # G04 Windows Source Desk verification
 
-**Status:** READY_FOR_REVIEW. Ferdaws accepted G03 and authorized G04 on 2027-01-01 UTC. The base revision is `d76101b`. Codex implemented the dashboard and ran the tests. Independent review and owner acceptance of G04 are pending.
+**Status:** ACCEPTED by Ferdaws in the project conversation on 2027-01-01 UTC. Ferdaws accepted G03 and authorized G04 on 2027-01-01 UTC. The base revision is `d76101b`. Codex implemented the dashboard and ran the tests. Separate reproduction by Amer was not recorded. The owner also authorized G05.
 
 ## Run the Phase 1 showcase
 

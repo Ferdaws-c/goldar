@@ -39,6 +39,15 @@ On Windows the data file is `%LOCALAPPDATA%\Goldar\sources.sqlite3`. The request
 
 The store keeps Fed title, link, provider identity and timestamps under the [30-day metadata scope](../docs/build/evidence/G03-fed-storage.md#retention-and-identity). Status and history reads apply retention before returning results. The [storage evidence](../docs/build/evidence/G03-fed-storage.md) explains the correction, recovery and restore checks.
 
+## Replay event classification
+
+```powershell
+py -3.13 -m goldar.events --demo
+py -3.13 -m goldar.events
+```
+
+The first command prints the labeled synthetic replay without writing local data. The second classifies retained Fed metadata and saves any new event revisions to `%LOCALAPPDATA%\Goldar\events.sqlite3`. Inspect a saved event with `py -3.13 -m goldar.events --history <event_id>`. See [the G05 evidence](../docs/build/evidence/G05-event-classification.md).
+
 ## Verify
 
 ```powershell

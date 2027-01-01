@@ -35,6 +35,8 @@ The machine-readable rows are in [traceability.csv](traceability.csv). FR IDs ar
 
 [G04 Source Desk evidence](evidence/G04-source-desk.md) covers the source-health, links, keyboard controls and offline-state portions of T-11 and T-17.
 
+[G05 event evidence](evidence/G05-event-classification.md) covers event-level repeats and origin counting for T-03, bounded relevance labels for T-04, and persisted event candidates and evidence IDs for T-05. The hand-labeled examples are regression cases.
+
 ## Metrics
 
 | Measure | Definition and comparison |

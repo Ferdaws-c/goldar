@@ -37,6 +37,12 @@ Later modules add loopback endpoints `GET /events`, `GET /events/{event_id}`, an
 
 `source_checkpoint` stores the last successful feed receipt and candidate HTTP validators as one committed state. `job_run` tracks the manual intake lease and safe outcome. The records, checkpoint, and successful job state commit together. A 304 updates last success while preserving the committed cursor. A failed or abandoned run leaves that cursor available. The local source health and history queries apply the [retention boundary](evidence/G03-fed-storage.md#retention-and-identity).
 
+### G05 event candidates
+
+`py -3.13 -m goldar.events` reads eligible retained Fed metadata. Each candidate has a stable `event_id` that also identifies the cluster, an event type, entity, relevance, verification status, reason codes, known reporting origins, and evidence IDs scoped to source, item and revision. `event_at` and `materiality` stay unknown in G05. `first_published_at` and `available_at` refer to the input evidence. Saved revisions include the actual local analysis snapshot time. A reviewed synthetic reference can group distinct wording. In the live Fed adapter the approved release URL is the cluster anchor.
+
+Persistence records changed candidates and their evidence references in `events.sqlite3`. It hides expired history and prunes on the next publish. Identical replays add no revision. Known reporting origins are provenance, and verification remains pending or disputed. See the [G05 report](evidence/G05-event-classification.md) for the rule scope and limits.
+
 ### Durable writes
 
 Persist ingestion and its checkpoint in one local transaction or reconcile them with deterministic identities. Publishing an alert and its pending outbox row is atomic. Delivery uses durable leases plus idempotent local keys. External timeouts can leave uncertain delivery. Record `DELIVERY_UNKNOWN` and follow the documented retry rule. Retention/deletion applies to derived indexes and backups according to the source grant.

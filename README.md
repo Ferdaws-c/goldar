@@ -2,29 +2,28 @@
 
 **Gold-market news, with the evidence one click away.**
 
-![Goldar Source Desk showing saved releases, feed freshness, and next intake time](docs/assets/source-desk.png)
+![Goldar replay grouping 12 synthetic reports into nine candidates across four relevance labels](docs/assets/g05-classification.png)
 
-*Windows Source Desk with demo data.* [G04 is ready for review](docs/build/evidence/G04-source-desk.md).
+*G05 classification replay with synthetic data.* [Source Desk preview](docs/assets/source-desk.png) · [G05 evidence](docs/build/evidence/G05-event-classification.md)
 
 ## Run on Windows
 
-From the checkout root, save a Fed feed batch and start the dashboard.
+Replay the labeled examples from the checkout root.
 
 ```powershell
-py -3.13 -m goldar.ingest_fed
-py -3.13 -m goldar
+py -3.13 -m goldar.events --demo
 ```
 
-Open the [Source Desk](http://127.0.0.1:8765/). [Windows setup guide](goldar/README.md)
+[Windows setup and saved Fed intake](goldar/README.md)
 
 ## Planned workflow
 
 ```mermaid
 flowchart LR
     accTitle: Goldar's planned source-to-alert workflow
-    A["Official sources"] --> B["Group events"]
-    B --> C["Check evidence"]
-    C --> D["Dashboard and Telegram"]
+    A["Saved Fed metadata"] --> B["Group releases"]
+    B --> C["Label gold relevance"]
+    C --> D["Review and verify"]
 ```
 
 [Roadmap](docs/build/ROADMAP.md) · [Architecture](docs/build/ARCHITECTURE.md) · [Fed example](docs/build/WORKFLOWS.md#worked-fed-example) · [Build guide](docs/build/README.md)
