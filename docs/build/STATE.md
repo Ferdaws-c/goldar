@@ -3,7 +3,7 @@
 | Item | Evidence |
 |---|---|
 | Repository | `https://github.com/Ferdaws-c/goldar`. G05 is based on the accepted G04 branch at `e8eb422`. |
-| Current stage | [G00](evidence/G00-discovery.md) through [G04](modules/G04.md) are ACCEPTED by the owner. [G05](modules/G05.md) is IN_PROGRESS. See [G05 evidence](evidence/G05-event-classification.md). |
+| Current stage | [G00](evidence/G00-discovery.md) through [G04](modules/G04.md) are ACCEPTED by the owner. [G05](modules/G05.md) is READY_FOR_REVIEW. The labeled replay, live Fed input and hosted Windows checks passed. See [G05 evidence](evidence/G05-event-classification.md). |
 | Documentation change | The [build guide](README.md) owns the current architecture, contracts and roadmap. The original pages now link to those references. Product requirement IDs and priorities carry forward. The [root README](../../README.md) leads with the labeled G05 replay visual. [G00 discovery evidence](evidence/G00-discovery.md) remains available for review. |
 | Existing RAG | The separate Multi-Agentic RAG project is a reuse candidate. Ownership, licence, corpus rights, runtime compatibility and reusable interfaces are unverified for Goldar. |
 | Live access | G05 classified three retained live Fed releases as separate indirect candidates. A repeat of the local analysis created zero new revisions. The [hybrid source plan](ROADMAP.md#hybrid-source-plan) lists later candidates. |
