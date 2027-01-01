@@ -25,6 +25,10 @@ G01 implements the loopback dashboard at `GET /` and `GET /health`. Health retur
 
 Later modules add loopback endpoints `GET /sources`, `GET /events`, `GET /events/{event_id}`, and `GET /alerts`. Define UTC serialization, cursor pagination and source-age labels. Add settings, feedback and opt-in routes when their authorization model is defined. Mutation requires an authorized user and validation. Errors return a safe `code`, `message`, `correlation_id` and a retriable flag. Never embed upstream secrets or response bodies in errors shown to users.
 
+### G02 Fed intake
+
+`FeedItem` carries `source_id, license_ref, external_id, canonical_url, title, publisher_date_raw, published_at, received_at`. The record is source metadata. G03 assigns durable item identity, revisions and eligibility. `FeedBatch` carries the items, skip count, receipt time, 304 flag and candidate ETag/Last-Modified cursor. Advance validators only with the downstream batch commit. CLI runs are one-shot and leave validators uncommitted. The request budget is stored separately and charges each attempt before network I/O.
+
 ### Durable writes
 
 Persist ingestion and its checkpoint in one local transaction or reconcile them with deterministic identities. Publishing an alert and its pending outbox row is atomic. Delivery uses durable leases plus idempotent local keys. External timeouts can leave uncertain delivery. Record `DELIVERY_UNKNOWN` and follow the documented retry rule. Retention/deletion applies to derived indexes and backups according to the source grant.

@@ -1,6 +1,6 @@
 # G01 Windows app setup evidence
 
-**Status:** READY_FOR_REVIEW. The owner accepted G00 and authorized G01 in the project conversation on 2026-12-31 UTC. G01 covers the loopback fixture app and initial QR-04 and QR-05 checks. Base revision is `603425d488794d4d6dfed372167ab0c50e6a0879`. Codex implemented and ran the local checks. Independent review and owner acceptance of G01 are pending.
+**Status:** ACCEPTED by Ferdaws in the project conversation on 2027-01-01 UTC. The owner accepted G00 and authorized G01 in the project conversation on 2026-12-31 UTC. G01 covers the loopback fixture app and initial QR-04 and QR-05 checks. Base revision is `603425d488794d4d6dfed372167ab0c50e6a0879`. Codex implemented and ran the local checks. Separate reproduction by Amer has not been recorded. The owner also authorized G02.
 
 ## Reproduce
 

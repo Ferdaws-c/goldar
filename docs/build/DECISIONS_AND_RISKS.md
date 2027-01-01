@@ -16,6 +16,10 @@ Status PROPOSED indicates a design for team review. The decisions below are not 
 
 **ADR-G08 · Local fixture app on Python 3.13.** G01 uses the standard-library HTTP server bound to loopback. It pins Python 3.13.7 for Windows CI and has zero external Python dependencies. This supports the first screen and health contract on the G00-tested runtime. Revisit the server before the app requires non-local deployment or write endpoints, and qualify any replacement against the same health contract. See the [Windows run guide](../../goldar/README.md) and [G01 evidence](evidence/G01-windows-setup.md).
 
+## G02 source decision
+
+**ADR-G09 · Hybrid intake, one granted source first.** The Fed grant allows the single official RSS endpoint and local use of release metadata. Direct HTTPS rejects redirects. SQLite persists a request-attempt cooldown before transport. Source-item and validator transactions start in G03. Future official evidence, discovery metadata, and price observations enter through distinct grants. See [the hybrid roadmap](ROADMAP.md#hybrid-source-plan) and [G02 evidence](evidence/G02-fed-rss.md).
+
 ## Risk register
 
 | Risk | Impact | Action and owner |

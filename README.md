@@ -4,7 +4,7 @@
 
 Goldar is a Windows app in development. Its goal is to group official releases and other permitted news into events, explain why they might matter for gold, and send verified news alerts to opted-in Telegram chats.
 
-> **Current status** · [G00 discovery is accepted](docs/build/evidence/G00-discovery.md). The [G01 Windows app](goldar/README.md) opens in fixture mode and shows the local service status.
+> **Current status** · [G01 Windows setup is accepted](docs/build/evidence/G01-windows-setup.md). G02 can read the official Fed RSS feed with a separate one-shot [collector command](goldar/README.md#read-the-fed-feed).
 
 ## Run the Windows app
 
