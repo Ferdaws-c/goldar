@@ -1,6 +1,6 @@
 # G02 Fed RSS verification
 
-**Status:** READY_FOR_REVIEW. Ferdaws accepted G01 and authorized G02 with the Fed RSS feed in the project conversation on 2027-01-01 UTC. Codex implemented and ran the checks. Independent review and owner acceptance of G02 are pending.
+**Status:** ACCEPTED by Ferdaws in the project conversation on 2027-01-01 UTC. Ferdaws accepted G01 and authorized G02 with the Fed RSS feed in the project conversation on 2027-01-01 UTC. Codex implemented and ran the checks. Separate reproduction by Amer was not recorded. The owner also authorized G03.
 
 ## Source grant
 
@@ -10,7 +10,7 @@
 | Approval and review | Ferdaws authorized this collector on 2027-01-01 UTC. Review by 2027-04-01 UTC. The live path refuses attempts on or after the review date until the grant is renewed. |
 | Transport | The single HTTPS Monetary Policy RSS endpoint, standard certificate verification, no credentials, redirects refused, 15-second socket timeout, 512 KiB streaming body limit, and a body-read time budget checked between chunks. |
 | Fields | Title, canonical Fed monetary press-release link, provider GUID, raw publication date, normalized publication time, and local receipt time, with authority and grant provenance. |
-| Use and retention | Local inspection of approved metadata. G02 retains quota state only. G03 must review and implement the proposed 30-day metadata retention before writing source items. Raw content, model use, embeddings, redistribution, and additional endpoints need separate permission. |
+| Use and retention | Local inspection of approved metadata. G02 retains quota state only. G03 applies the [30-day metadata window](G03-fed-storage.md#retention-and-identity). Raw content, model use, embeddings, redistribution, and additional endpoints need separate permission. |
 | Budget | At least 15 minutes between charged attempts per local shared state file. At most four attempts per rolling hour at that spacing. HTTP 429 and 503 may extend the cooldown. |
 
 ## Verification

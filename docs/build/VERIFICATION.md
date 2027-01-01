@@ -31,6 +31,8 @@ The machine-readable rows are in [traceability.csv](traceability.csv). FR IDs ar
 
 [G01 Windows setup evidence](evidence/G01-windows-setup.md) covers the initial runtime, launch path, browser screen, and safe failures for T-16 and T-17. Full replay and release verification come in the later modules listed above.
 
+[G03 storage evidence](evidence/G03-fed-storage.md) covers T-02 provenance, the exact-repeat portion of T-03, the source storage portion of T-05, and the local restart and restore portion of T-13.
+
 ## Metrics
 
 | Measure | Definition and comparison |

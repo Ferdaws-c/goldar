@@ -1,10 +1,16 @@
 """The approved Fed source and its local request budget."""
 
+import os
 import sqlite3
 from contextlib import closing
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
+
+
+def state_directory() -> Path:
+    """Resolve the per-user local application state directory."""
+    return Path(os.environ.get("LOCALAPPDATA") or Path.home() / ".local" / "state") / "Goldar"
 
 
 @dataclass(frozen=True, slots=True)

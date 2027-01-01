@@ -4,7 +4,7 @@
 
 Goldar is a Windows app in development. Its goal is to group official releases and other permitted news into events, explain why they might matter for gold, and send verified news alerts to opted-in Telegram chats.
 
-> **Current status** · [G01 Windows setup is accepted](docs/build/evidence/G01-windows-setup.md). G02 can read the official Fed RSS feed with a separate one-shot [collector command](goldar/README.md#read-the-fed-feed).
+> **Current status** · [G02 Fed intake is accepted](docs/build/evidence/G02-fed-rss.md). The G03 [storage command](goldar/README.md#store-fed-records) saves official Fed metadata locally and deduplicates repeated releases.
 
 ## Run the Windows app
 

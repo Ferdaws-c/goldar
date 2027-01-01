@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import os
 import re
 import sys
 from contextlib import closing
@@ -10,13 +9,12 @@ from dataclasses import asdict, dataclass
 from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from http.client import HTTPException, HTTPSConnection, HTTPResponse
-from pathlib import Path
 from time import monotonic
 from uuid import uuid4
 from xml.etree import ElementTree
 from xml.parsers import expat
 
-from .source_policy import FED_GRANT, RequestBudget, SourceFailure, SourceGrant, require_grant
+from .source_policy import FED_GRANT, RequestBudget, SourceFailure, SourceGrant, require_grant, state_directory
 
 MAX_BYTES = 512 * 1024
 TIMEOUT_SECONDS = 15
@@ -230,7 +228,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Read the official Fed monetary-policy RSS feed once.")
     parser.add_argument("--show-items", action="store_true", help="Print the approved metadata for local review.")
     args = parser.parse_args()
-    state_dir = Path(os.environ.get("LOCALAPPDATA") or Path.home() / ".local" / "state") / "Goldar"
+    state_dir = state_directory()
     try:
         batch = collect_fed(RequestBudget(state_dir / "source-budget.sqlite3"))
     except SourceFailure as error:

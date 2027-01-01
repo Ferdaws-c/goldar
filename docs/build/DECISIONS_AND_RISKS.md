@@ -20,6 +20,10 @@ Status PROPOSED indicates a design for team review. The decisions below are not 
 
 **ADR-G09 · Hybrid intake, one granted source first.** The Fed grant allows the single official RSS endpoint and local use of release metadata. Direct HTTPS rejects redirects. SQLite persists a request-attempt cooldown before transport. Source-item and validator transactions start in G03. Future official evidence, discovery metadata, and price observations enter through distinct grants. See [the hybrid roadmap](ROADMAP.md#hybrid-source-plan) and [G02 evidence](evidence/G02-fed-rss.md).
 
+## G03 storage decision
+
+**ADR-G10 · Fed metadata and its checkpoint share a rollback-mode transaction.** Keep the quota database separate. Use rollback DELETE journaling, FULL synchronization, explicit schema versioning, and an exclusive logical intake lease. Content identity follows the canonical release URL scoped to the authority. Material corrections are retained as revisions. The [retention and recovery evidence](evidence/G03-fed-storage.md) covers the first-source trust boundary. Revisit journaling or migration behavior after measured contention and a verified SQLite upgrade.
+
 ## Risk register
 
 | Risk | Impact | Action and owner |

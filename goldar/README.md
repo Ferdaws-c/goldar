@@ -24,6 +24,19 @@ py -3.13 -m goldar.fed_rss
 
 Append `--show-items` to inspect allowed titles, original links and timestamps locally. The collector uses the [Fed source grant](../docs/build/evidence/G02-fed-rss.md#source-grant). It records the request cooldown in `%LOCALAPPDATA%\Goldar\source-budget.sqlite3`. This file contains quota state only. Publication time comes from the publisher, and receipt time comes from the collector. The browser dashboard remains in fixture mode.
 
+## Store Fed records
+
+Fetch and save one Fed batch. Then inspect the local record count and last successful check without contacting the provider.
+
+```powershell
+py -3.13 -m goldar.ingest_fed
+py -3.13 -m goldar.ingest_fed --status
+```
+
+On Windows the data file is `%LOCALAPPDATA%\Goldar\sources.sqlite3`. The request budget is shared with the one-shot G02 command, so both respect the 15-minute per-source cooldown. The intake reports inserted, revised, duplicate, expired and skipped counts. A successful save commits the candidate HTTP validators with the records. A failed save leaves the prior checkpoint available.
+
+The store keeps Fed title, link, provider identity and timestamps under the [30-day metadata scope](../docs/build/evidence/G03-fed-storage.md#retention-and-identity). Status and history reads apply retention before returning results. The [storage evidence](../docs/build/evidence/G03-fed-storage.md) explains the correction, recovery and restore checks.
+
 ## Verify
 
 ```powershell

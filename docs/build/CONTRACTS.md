@@ -29,6 +29,12 @@ Later modules add loopback endpoints `GET /sources`, `GET /events`, `GET /events
 
 `FeedItem` carries `source_id, license_ref, external_id, canonical_url, title, publisher_date_raw, published_at, received_at`. The record is source metadata. G03 assigns durable item identity, revisions and eligibility. `FeedBatch` carries the items, skip count, receipt time, 304 flag and candidate ETag/Last-Modified cursor. Advance validators only with the downstream batch commit. CLI runs are one-shot and leave validators uncommitted. The request budget is stored separately and charges each attempt before network I/O.
 
+### G03 stored source records
+
+`content_item` stores approved Fed metadata as immutable rows keyed by `(item_id, revision)`. The stable ID is scoped to the source and canonical release URL. The provider GUID and original publisher date are provenance. A change in title or normalized publication time creates a revision. An identical repeat keeps the original receipt and availability times. A material conflict within one response rejects the batch.
+
+`source_checkpoint` stores the last successful feed receipt and candidate HTTP validators as one committed state. `job_run` tracks the manual intake lease and safe outcome. The records, checkpoint, and successful job state commit together. A 304 updates last success while preserving the committed cursor. A failed or abandoned run leaves that cursor available. The local source health and history queries apply the [retention boundary](evidence/G03-fed-storage.md#retention-and-identity).
+
 ### Durable writes
 
 Persist ingestion and its checkpoint in one local transaction or reconcile them with deterministic identities. Publishing an alert and its pending outbox row is atomic. Delivery uses durable leases plus idempotent local keys. External timeouts can leave uncertain delivery. Record `DELIVERY_UNKNOWN` and follow the documented retry rule. Retention/deletion applies to derived indexes and backups according to the source grant.
