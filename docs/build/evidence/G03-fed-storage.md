@@ -1,6 +1,6 @@
 # G03 Fed metadata storage verification
 
-**Status:** IN_PROGRESS. Ferdaws accepted G02 and authorized G03 on 2027-01-01 UTC in the project conversation. Work starts from `e856fb4`. Codex implemented the storage change and ran the checks. Independent review and owner acceptance of G03 are pending.
+**Status:** READY_FOR_REVIEW. Ferdaws accepted G02 and authorized G03 on 2027-01-01 UTC in the project conversation. Work starts from `e856fb4`. Codex implemented the storage change and ran the checks. Independent review and owner acceptance of G03 are pending.
 
 ## Run the intake
 
@@ -29,6 +29,7 @@ Intake, status and history operations remove expired rows. A database that is cl
 | Contention and restore | PASS · Concurrent runs produced one active lease. A separate restored database retained source history and validators and passed `PRAGMA integrity_check`. Journal mode was `delete`. |
 | Live Fed intake · 18:30:02 UTC | PASS · Feed returned 15 admissible entries. Three fit the 30-day window and persisted, and 12 were filtered as expired. The real operation took about 620 ms. A separate status process observed three records and three revisions. The stored ETag and Last-Modified were present. SQLite reported `delete` and integrity status `ok`. One stored [official release](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm) kept its December 30 publisher timestamp and January 1 local availability. |
 | Immediate repeat | PASS · A second CLI invocation returned `local_quota` without making another request. The local checkpoint and all three records survived. Repeated upstream content and 304 behavior were checked with fixtures. |
-| Hosted Windows CI | Pending push. |
+| Clean GitHub checkout | PASS · An isolated Windows clone at `b14dc00` passed all 30 tests and kept its worktree clean. |
+| Hosted Windows CI | PASS · The `windows-smoke` job at `b14dc00` set up pinned Python 3.13.7 and passed the offline suite. [GitHub Actions run 53181059839](https://github.com/Ferdaws-c/goldar/actions/runs/53181059839). |
 
 The evidence covers FR-02 / T-02, source deduplication in FR-03 / T-03, source storage in FR-05 / T-05, and the local transaction and restart portion of QR-01 / T-13. The [current handoff](../STATE.md) records the review gate.

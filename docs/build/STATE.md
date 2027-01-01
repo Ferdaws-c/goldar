@@ -3,7 +3,7 @@
 | Item | Evidence |
 |---|---|
 | Repository | `https://github.com/Ferdaws-c/goldar`. G03 is based on the accepted G02 branch at `e856fb4`. |
-| Current stage | [G00](evidence/G00-discovery.md), [G01](modules/G01.md) and [G02](modules/G02.md) are ACCEPTED by the owner. [G03](modules/G03.md) is IN_PROGRESS while hosted verification is recorded. See [G03 evidence](evidence/G03-fed-storage.md). |
+| Current stage | [G00](evidence/G00-discovery.md), [G01](modules/G01.md) and [G02](modules/G02.md) are ACCEPTED by the owner. [G03](modules/G03.md) is READY_FOR_REVIEW. The live intake, restart, backup, and Windows CI checks passed. See [G03 evidence](evidence/G03-fed-storage.md). |
 | Documentation change | The [build guide](README.md) owns the current architecture, contracts and roadmap. The original pages now link to those references. Product requirement IDs and priorities carry forward. [G00 discovery evidence](evidence/G00-discovery.md) remains available for review. |
 | Existing RAG | The separate Multi-Agentic RAG project is a reuse candidate. Ownership, licence, corpus rights, runtime compatibility and reusable interfaces are unverified for Goldar. |
 | Live access | G03 stored 3 of 15 live Fed entries in a clean local SQLite database after applying the 30-day window. The [hybrid source plan](ROADMAP.md#hybrid-source-plan) lists later candidates. |
