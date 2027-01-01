@@ -14,6 +14,7 @@ Goldar monitors permitted gold-market sources and produces evidence-backed decis
 - Prefer small, typed changes with shared contracts. Keep agent outputs structured, read-only and evidence-linked. Host code owns tool access, alert routing and execution boundaries.
 - Distinguish observed facts, interpretations, fixtures and hypotheses. Use UTC and explicit units. Use exact arithmetic for money when a simulation is authorized.
 - Run targeted checks plus affected regressions. Document the actual command, revision, expected and observed result, limitation and reviewer. A missing live check stays BLOCKED.
+- Before every push, check that the root README opens with a current visual and stays easy to scan. For UI changes, add or refresh a screenshot of the working app. For workflow changes, update the diagram. Use descriptive alt text and clearly label demo data. Keep longer explanations in the linked docs.
 - Update the current handoff and append the design or evidence record as applicable. Keep the changes reviewable. Push, merge and release require the project owner’s permission.
 
 See [two-person and AI workflow](docs/build/TEAM_AND_AI.md) for the prompt, review procedure and definition of done.
